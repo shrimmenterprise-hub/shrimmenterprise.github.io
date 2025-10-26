@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shri MM Enterprise - Engineering Excellence in Construction & Fabrication</title>
+    <meta name="description" content="Leading provider of civil construction, industrial fabrication, and PEB structures. Trusted by Adani, Aashapura International, and more.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #E31E24;
+            --primary-green: #00A651;
+            --navy-blue: #1B2F6F;
+            --cyan-blue: #00B5E2;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --text-dark: #333;
+            --text-medium: #555;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--cyan-blue) 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            border: 3px solid var(--cyan-blue);
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .brand-name .shri-mm {
+            color: white;
+        }
+
+        .brand-name .enterprise {
+            color: var(--cyan-blue);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+        }
+
+        nav a:hover {
+            color: var(--primary-red);
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--primary-green) 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L50 50 L0 100 Z M50 0 L100 50 L50 100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-red);
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(227, 30, 36, 0.4);
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: var(--primary-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(227, 30, 36, 0.6);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        section:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 36px;
+            color: var(--navy-blue);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-green), var(--cyan-blue));
+            border-radius: 2px;
+        }
+
+        .section-title.red {
+            color: var(--primary-red);
+        }
+
+        .section-title.green {
+            color: var(--primary-green);
+        }
+
+        .section-title.cyan {
+            color: var(--cyan-blue);
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .card:nth-child(2) {
+            border-top-color: var(--primary-green);
+        }
+
+        .card:nth-child(3) {
+            border-top-color: var(--cyan-blue);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--navy-blue);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-medium);
+            line-height: 1.8;
+        }
+
+        /* Feature Cards with Gradients */
+        .gradient-card {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--cyan-blue) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .gradient-card:nth-child(2) {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--cyan-blue) 100%);
+        }
+
+        .gradient-card:nth-child(3) {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-green) 100%);
+        }
+
+        .gradient-card:hover {
+            transform: scale(1.05);
+        }
+
+        .gradient-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border: 4px solid var(--cyan-blue);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--medium-gray) 100%);
+            z-index: 0;
+        }
+
+        .stat-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card:nth-child(2) {
+            border-color: var(--primary-green);
+        }
+
+        .stat-card:nth-child(3) {
+            border-color: var(--primary-red);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--navy-blue);
+            margin-bottom: 5px;
+        }
+
+        .stat-description {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* List Styles */
+        .feature-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feature-list li {
+            padding: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .feature-list li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: var(--primary-red);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .feature-list.green li::before {
+            color: var(--primary-green);
+        }
+
+        /* Process Steps */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .process-step {
+            text-align: center;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 15px rgba(227, 30, 36, 0.3);
+        }
+
+        .process-step:nth-child(2) .step-number {
+            background: var(--primary-green);
+            box-shadow: 0 4px 15px rgba(0, 166, 81, 0.3);
+        }
+
+        .process-step:nth-child(3) .step-number {
+            background: var(--cyan-blue);
+            box-shadow: 0 4px 15px rgba(0, 181, 226, 0.3);
+        }
+
+        .process-step:nth-child(4) .step-number {
+            background: var(--navy-blue);
+            box-shadow: 0 4px 15px rgba(27, 47, 111, 0.3);
+        }
+
+        .process-step h4 {
+            color: var(--navy-blue);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Border Highlight Sections */
+        .highlight-box {
+            border-left: 6px solid var(--primary-red);
+            padding: 30px;
+            margin: 20px 0;
+            background: white;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .highlight-box:nth-child(2) {
+            border-left-color: var(--primary-green);
+        }
+
+        .highlight-box:nth-child(3) {
+            border-left-color: var(--cyan-blue);
+        }
+
+        .highlight-box h3 {
+            color: var(--navy-blue);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box h3::before {
+            content: '✓ ';
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--cyan-blue) 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            border: 6px solid var(--cyan-blue);
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact-box h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .contact-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 24px;
+            display: inline-block;
+            margin: 10px 0;
+            padding: 10px 20px;
+            background: var(--primary-red);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .contact-box a:hover {
+            background: white;
+            color: var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        .contact-divider {
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            margin: 30px 0;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 4px solid var(--cyan-blue);
+        }
+
+        footer p {
+            font-size: 16px;
+        }
+
+        footer strong {
+            color: var(--primary-red);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .grid-3,
+            .stats-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Logo Placeholder */
+        .logo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-green) 50%, var(--cyan-blue) 100%);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <div class="logo-placeholder">MM</div>
+                    </div>
+                    <div class="brand-name">
+                        <div class="shri-mm">SHRI MM</div>
+                        <div class="enterprise">ENTERPRISE</div>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#capabilities">Capabilities</a></li>
+                        <li><a href="#why-us">Why Us</a></li>
+                        <li><a href="#clients">Clients</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Engineering Excellence in Construction & Fabrication</h1>
+            <p>Delivering precision, reliability, and scale for India's infrastructure leaders. Your trusted partner for civil construction, industrial fabrication, and PEB structures.</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities">
+        <div class="container">
+            <h2 class="section-title cyan">Core Capabilities</h2>
+            <div class="grid-3">
+                <div class="card animate-in">
+                    <div class="card-icon">🏗️</div>
+                    <h3>Civil Construction</h3>
+                    <p>Comprehensive site development, foundation work, and infrastructure projects executed with precision engineering standards.</p>
+                </div>
+                <div class="card animate-in">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Industrial Fabrication</h3>
+                    <p>Heavy-duty fabrication services for manufacturing facilities, including structural steel and custom metalwork.</p>
+                </div>
+                <div class="card animate-in">
+                    <div class="card-icon">🏭</div>
+                    <h3>PEB Structures</h3>
+                    <p>Pre-engineered building solutions designed for rapid deployment and long-term durability in industrial environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Advantage -->
+    <section>
+        <div class="container">
+            <h2 class="section-title green">Strategic Advantage</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h3 style="color: var(--navy-blue); font-size: 28px; margin-bottom: 20px; text-align: center;">Proximity Matters</h3>
+                <p style="font-size: 18px; line-height: 1.8; margin-bottom: 20px;">
+                    Strategically located near <strong style="color: var(--primary-red);">Jindal SAW Ltd</strong> facilities, enabling rapid response times, efficient logistics coordination, and seamless project execution.
+                </p>
+                <p style="font-size: 16px; line-height: 1.8; color: var(--text-medium);">
+                    Our local presence translates to reduced mobilization costs, faster turnaround times, and enhanced on-site collaboration for your critical projects.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us">
+        <div class="container">
+            <h2 class="section-title cyan">Why Leading Companies Choose Us</h2>
+            <div class="highlight-box">
+                <h3>Proven Track Record</h3>
+                <p>Trusted by industry giants including <strong>Adani Ports</strong>, <strong>Adani Green Energy</strong>, and <strong>Aashapura International</strong> for mission-critical infrastructure projects.</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Technical Excellence</h3>
+                <p>Advanced fabrication capabilities, certified quality systems, and skilled workforce delivering precision results on complex industrial projects.</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Reliable Execution</h3>
+                <p>On-time delivery, budget adherence, and safety-first operations backed by comprehensive project management expertise.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Capabilities -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Technical Capabilities</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Years Experience</div>
+                        <div class="stat-description">Industrial construction expertise</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                        <div class="stat-description">Across major industrial sectors</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-content">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Project Support</div>
+                        <div class="stat-description">Continuous operational capability</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3" style="margin-top: 50px;">
+                <div>
+                    <h3 style="color: var(--primary-green); font-size: 24px; margin-bottom: 20px;">Engineering Resources</h3>
+                    <ul class="feature-list">
+                        <li>Advanced welding and fabrication equipment</li>
+                        <li>In-house design and engineering team</li>
+                        <li>Quality assurance and testing facilities</li>
+                        <li>Heavy-duty material handling systems</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--cyan-blue); font-size: 24px; margin-bottom: 20px;">Safety & Compliance</h3>
+                    <ul class="feature-list green">
+                        <li>ISO certified quality management systems</li>
+                        <li>Comprehensive safety protocols and training</li>
+                        <li>Environmental compliance standards</li>
+                        <li>Regular third-party audits and certifications</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary-red); font-size: 24px; margin-bottom: 20px;">Project Excellence</h3>
+                    <ul class="feature-list">
+                        <li>Dedicated project management teams</li>
+                        <li>Real-time progress tracking and reporting</li>
+                        <li>Flexible scheduling and rapid mobilization</li>
+                        <li>Post-project support and maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Clients -->
+    <section id="clients">
+        <div class="container">
+            <h2 class="section-title red">Trusted by Industry Leaders</h2>
+            <div class="grid-3">
+                <div class="gradient-card">
+                    <h3>Adani Ports</h3>
+                    <p>Marine infrastructure and port facility construction projects requiring specialized heavy engineering capabilities.</p>
+                </div>
+                <div class="gradient-card">
+                    <h3>Adani Green Energy</h3>
+                    <p>Renewable energy infrastructure including solar and wind facility construction and support structures.</p>
+                </div>
+                <div class="gradient-card">
+                    <h3>Aashapura International</h3>
+                    <p>Mining and mineral processing facility development with complex structural and civil engineering requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Excellence -->
+    <section>
+        <div class="container">
+            <h2 class="section-title cyan">Service Excellence</h2>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h3 style="color: var(--navy-blue); font-size: 28px; margin-bottom: 20px; text-align: center;">Comprehensive Project Lifecycle Support</h3>
+                <p style="font-size: 18px; line-height: 1.8; text-align: center; margin-bottom: 40px; color: var(--text-medium);">
+                    From initial site assessment and design consultation through fabrication, installation, and post-completion support, we deliver integrated solutions that meet the demanding requirements of industrial construction.
+                </p>
+                <div class="process-grid">
+                    <div class="process-step">
+                        <div class="step-number">01</div>
+                        <h4>Engineering & Design</h4>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">02</div>
+                        <h4>Industrial Fabrication</h4>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">03</div>
+                        <h4>Installation & Commissioning</h4>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">04</div>
+                        <h4>Ongoing Support & Maintenance</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Portfolio -->
+    <section>
+        <div class="container">
+            <h2 class="section-title green">Project Portfolio Highlights</h2>
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 18px; line-height: 1.8; color: var(--text-dark);">
+                    Our diverse project portfolio demonstrates expertise across multiple industrial sectors, from large-scale civil construction to precision fabrication work. Each project showcases our commitment to quality, safety, and timely delivery while meeting the exacting standards required by India's leading industrial corporations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ready to Build -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Ready to Build Together</h2>
+            <div class="grid-3">
+                <div class="card" style="border-top-color: var(--primary-red);">
+                    <h3 style="color: var(--primary-red);">Scalable Solutions</h3>
+                    <p>Flexible capacity to handle projects of any size, from rapid turnaround fabrication work to multi-phase construction programs.</p>
+                </div>
+                <div class="card" style="border-top-color: var(--primary-green);">
+                    <h3 style="color: var(--primary-green);">Cost Efficiency</h3>
+                    <p>Competitive pricing backed by efficient operations, local presence, and optimized supply chain management.</p>
+                </div>
+                <div class="card" style="border-top-color: var(--cyan-blue);">
+                    <h3 style="color: var(--cyan-blue);">Partnership Approach</h3>
+                    <p>Collaborative engagement model ensuring alignment with your project objectives, timelines, and quality standards.</p>
+                </div>
+            </div>
+            <div style="max-width: 900px; margin: 40px auto 0; text-align: center;">
+                <p style="font-size: 18px; line-height: 1.8; color: var(--text-medium);">
+                    Let us demonstrate how <strong style="color: var(--primary-red);">Shri MM Enterprise</strong> can become your trusted partner for industrial construction and fabrication requirements. Our proximity, experience, and commitment to excellence make us the ideal choice for Jindal SAW Ltd's infrastructure needs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title cyan">Connect With Us</h2>
+            <div class="contact-box">
+                <h3>Jaydeepsinh Jhala</h3>
+                <p>Project Director</p>
+                <a href="tel:+916351577377">+91 6351577377</a>
+                
+                <div class="contact-divider"></div>
+                
+                <h3 style="font-size: 32px; margin-top: 20px;">SHRI MM ENTERPRISE</h3>
+                <p style="font-size: 20px; margin: 20px 0;"><strong>Civil Construction | Industrial Fabrication | PEB Structures</strong></p>
+                <p style="font-size: 16px;">Strategically located near Jindal SAW Ltd facilities for optimal project coordination and support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2024 <strong>Shri MM Enterprise</strong> | Engineering Excellence Since 2019</p>
+            <p style="margin-top: 10px; font-size: 14px;">All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stat-card, .gradient-card, .highlight-box').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
